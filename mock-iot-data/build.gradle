@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot'
+}
+
+group = 'org.jithin'
+version = 'unspecified'
+
+description = "Mock IOT data readings"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.9.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.springframework.kafka:spring-kafka'
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation project(':common')
+    compileOnly 'org.projectlombok:lombok:1.18.38' // Replace with the latest stable version
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+}
+
+test {
+    useJUnitPlatform()
+}

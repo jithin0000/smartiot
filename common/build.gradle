@@ -1,0 +1,18 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.jithin'
+version = 'unspecified'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.projectlombok:lombok:0.11.0'
+}
+
+test {
+    useJUnitPlatform()
+}
