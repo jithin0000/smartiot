@@ -1,4 +1,5 @@
 rootProject.name = 'smartiot'
 include 'mock-iot-data'
 include 'common'
+include 'cassandra-writer-service'
 

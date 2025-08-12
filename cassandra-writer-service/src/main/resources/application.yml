@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: cassandra-writer-service
+  cassandra:
+      keyspace-name: spring_cassandra
+      port: 9042
+      local-datacenter: datacenter1
+      schema-action: CREATE_IF_NOT_EXISTS
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: cassandra-writer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+          spring.json.trusted.packages: "*"
+          spring.json.value.default.type: "org.jithin.common.kafka.CreateIoTEvent"
+
+
+logging:
+  level:
+    org.springframework: DEBUG
