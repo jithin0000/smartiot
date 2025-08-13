@@ -43,6 +43,21 @@ services:
       - ./init.cql:/docker-entrypoint-initdb.d/init.cql
 
 
+  postgres:
+    image: postgres
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: my-complex-password
+      POSTGRES_DB: device
+    volumes:
+      - ./init.sql:/docker-entrypoint.initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+
+
+
+
   prometheus:
     image: prom/prometheus
     ports:
