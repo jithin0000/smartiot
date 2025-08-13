@@ -20,6 +20,8 @@ dependencies {
     implementation project(':common')
     compileOnly 'org.projectlombok:lombok:1.18.38' // Replace with the latest stable version
     annotationProcessor 'org.projectlombok:lombok:1.18.38'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 
 }
 

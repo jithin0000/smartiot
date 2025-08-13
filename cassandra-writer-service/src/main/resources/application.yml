@@ -22,6 +22,12 @@ spring:
           spring.json.value.default.type: "org.jithin.common.kafka.CreateIoTEvent"
 
 
-logging:
-  level:
-    org.springframework: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health
+  metrics:
+    tags:
+      application: ${spring.application.name}

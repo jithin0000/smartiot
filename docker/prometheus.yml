@@ -1,0 +1,24 @@
+# prometheus.yml
+global:
+  scrape_interval: 15s # Scrape metrics every 15 seconds
+
+scrape_configs:
+  # Job for the Ingestion Service
+  - job_name: 'ingestion-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8080'] # Use host.docker.internal to reach your local machine from a Docker container
+
+  # Job for the Cassandra Writer Service
+  - job_name: 'cassandra-writer-service'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8081']
+
+#  # Job for the Analytical Processor Service
+#  - job_name: 'analytical-processor-service'
+#    metrics_path: '/actuator/prometheus'
+#    static_configs:
+#      - targets: ['host.docker.internal:8082']
+#
+#  # Add more jobs for any other services...

@@ -1,0 +1,31 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: analyzer-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: analyser-service
+      properties:
+        auto-offset-reset: earliest
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+        spring.json.trusted.packages: "*"
+
+
+
+
+logging:
+  level:
+    org.springframework: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, health
+  metrics:
+    tag:
+      application: ${spring.application.name}
