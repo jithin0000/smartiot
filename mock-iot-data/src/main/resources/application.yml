@@ -19,6 +19,15 @@ app:
 logging:
   level:
     root: INFO
-    com:
-      jithin: DEBUG
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
 
